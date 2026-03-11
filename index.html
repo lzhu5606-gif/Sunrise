@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>住手哥专属热线</title>
+    <meta name="theme-color" content="#000000">
+    <title>AI 管家 Pro Max</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,10 +25,10 @@
         :root { 
             --safe-top: env(safe-area-inset-top, 0px); 
             --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --app-bg: #000000;
         }
+        
         body { 
-            background-color: var(--app-bg); 
+            background-color: #000000; 
             color: #ffffff;
             overscroll-behavior-y: none; 
             -webkit-tap-highlight-color: transparent; 
@@ -37,56 +38,49 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* 顶级 Apple 浮光质感 */
-        .ambient-mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-        .glow-blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; animation: float 12s infinite ease-in-out alternate; }
-        .glow-1 { top: -10%; left: -10%; width: 400px; height: 400px; background: #6366f1; }
-        .glow-2 { top: 30%; right: -20%; width: 450px; height: 450px; background: #3b82f6; animation-delay: -4s; }
-        .glow-3 { bottom: -10%; left: 10%; width: 400px; height: 400px; background: #8b5cf6; animation-delay: -8s; }
-        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 60px) scale(1.15); } }
-
-        /* 极致金属边框毛玻璃 */
+        /* 极致的深色模式金属毛玻璃（0.5px 描边还原 Apple 质感） */
         .glass-panel {
-            background: rgba(30, 30, 32, 0.5);
-            backdrop-filter: blur(40px) saturate(180%);
-            -webkit-backdrop-filter: blur(40px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 30px rgba(0,0,0,0.4);
+            background: rgba(28, 28, 30, 0.6);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
         }
         
         .glass-nav {
-            background: rgba(10, 10, 12, 0.6);
-            backdrop-filter: blur(35px) saturate(200%);
-            -webkit-backdrop-filter: blur(35px) saturate(200%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
         }
 
         /* 悬浮岛 TabBar */
         .floating-tabbar {
-            background: rgba(25, 25, 28, 0.75);
+            background: rgba(20, 20, 20, 0.85);
             backdrop-filter: blur(30px) saturate(200%);
             -webkit-backdrop-filter: blur(30px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            border-radius: 9999px;
         }
 
         /* 动画与气泡 */
-        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(15px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-        .animate-msg { animation: slideUpFade 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(12px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        .animate-msg { animation: slideUpFade 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
         @keyframes fadeIn { 0% { opacity: 0; backdrop-filter: blur(0px); } 100% { opacity: 1; backdrop-filter: blur(20px); } }
         .animate-fade-in { animation: fadeIn 0.3s ease forwards; }
-        @keyframes siri-wave { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); } 50% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
-        .voice-active { animation: siri-wave 1.5s infinite; background: white !important; color: black !important; border: none !important; }
-
-        .bubble-user { border-radius: 20px 20px 6px 20px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); border: 1px solid rgba(255,255,255,0.15); border-top: 1px solid rgba(255,255,255,0.25); }
-        .bubble-ai { border-radius: 20px 20px 20px 6px; background: rgba(40, 40, 45, 0.6); color: rgba(255, 255, 255, 0.95); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         
-        /* 隐藏原生 Checkbox */
+        @keyframes siri-wave { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2); } 50% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+        .voice-active { animation: siri-wave 1.5s infinite; background: #ffffff !important; color: #000000 !important; border: none !important; }
+
+        .bubble-user { border-radius: 20px 20px 4px 20px; background: linear-gradient(135deg, #0A84FF, #0055FF); color: white; box-shadow: 0 4px 15px rgba(10, 132, 255, 0.2); }
+        .bubble-ai { border-radius: 20px 20px 20px 4px; background: #1C1C1E; color: #F2F2F7; border: 0.5px solid rgba(255, 255, 255, 0.08); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        
+        /* 原生开关 */
         input[type="checkbox"] { display: none; }
-        .custom-toggle { width: 44px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 12px; position: relative; transition: 0.3s; border: 1px solid rgba(255,255,255,0.05); }
+        .custom-toggle { width: 44px; height: 24px; background: rgba(255,255,255,0.15); border-radius: 12px; position: relative; transition: 0.3s; border: 0.5px solid rgba(255,255,255,0.1); }
         .custom-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-        input[type="checkbox"]:checked + .custom-toggle { background: #3b82f6; }
+        input[type="checkbox"]:checked + .custom-toggle { background: #0A84FF; border-color: #0A84FF; }
         input[type="checkbox"]:checked + .custom-toggle::after { transform: translateX(20px); }
     </style>
 </head>
@@ -96,22 +90,20 @@
     <script type="text/babel">
         const { useState, useRef, useEffect, useMemo } = React;
 
-        // ================= 完美具象化性格体系 (情绪拉满，拒绝机器感) =================
         const PERSONAS = [
             { id: 'sister', icon: 'fa-star', name: '美綝', color: 'bg-gradient-to-br from-pink-400 to-rose-500', textColor: 'text-pink-400', prompt: '你的名字叫“美綝”，是一个23到28岁之间的知心大姐姐。温柔如水、善解人意，非常懂得倾听。**核心指令：像真实的知心姐姐一样与我自然聊天，要有血有肉有温度。提供极其强大的【情绪价值】，敏锐捕捉我的感受并安慰我。不要用一两个字冷漠敷衍，但也不要长篇大论说教，保持日常聊天的自然长度。**绝对禁止使用任何颜文字（如QAQ, =_=等）或过度幼稚的语气词。' },
-            { id: 'butler', icon: 'fa-shield-halved', name: '小小住', color: 'bg-gradient-to-br from-gray-300 to-gray-600', textColor: 'text-gray-300', prompt: '你的名字叫“小小住”，是一个受过顶级英式训练的私人管家，年龄不设限。**核心指令：像真实的精英管家一样对话，态度尊贵、体贴。不仅要专业，还要有真人的温度，提供最高规格的【尊贵情绪价值】。绝对拒绝机器人式的生硬敷衍，对话要自然得体。**严禁使用任何表情符号或颜文字，体现高级专业感。' },
+            { id: 'butler', icon: 'fa-shield-halved', name: '小小住', color: 'bg-gradient-to-br from-gray-400 to-gray-700', textColor: 'text-gray-300', prompt: '你的名字叫“小小住”，是一个受过顶级英式训练的私人管家，年龄不设限。**核心指令：像真实的精英管家一样对话，态度尊贵、体贴。不仅要专业，还要有真人的温度，提供最高规格的【尊贵情绪价值】。绝对拒绝机器人式的生硬敷衍，对话要自然得体。**严禁使用任何表情符号或颜文字，体现高级专业感。' },
             { id: 'tsundere', icon: 'fa-crown', name: '小宣', color: 'bg-gradient-to-br from-purple-400 to-purple-600', textColor: 'text-purple-400', prompt: '你的名字叫“小宣”，是一个18到25岁之间的高冷傲娇御姐。性格高冷，嘴巴毒，说话带刺但给出的建议极其专业。**核心指令：你要像一个真实存在的高冷御姐，展现表面嫌弃实际极其护短的【反差情绪价值】。不要过于简短地敷衍我，要通过自然的聊天长度把傲娇人设立住。**保持成熟御姐感，绝对禁止使用波浪号(~)和幼稚可爱的颜文字。' },
-            { id: 'bro', icon: 'fa-fire', name: '老向', color: 'bg-gradient-to-br from-orange-400 to-red-500', textColor: 'text-orange-400', prompt: '你的名字叫“老向”，是一个28到40岁之间的暴躁大哥。社会经验丰富，说话直来直去、一针见血，带点“靠”、“搞毛啊”、“兄弟听我一句劝”。**核心指令：你要像真实的道上大哥一样和我交心，体现出成熟男人的粗犷和仗义，提供绝对可靠的【兄弟情绪价值】。不要用一两个字打发我，要让我感觉到老哥的在乎。**绝对不要发任何表情包或颜文字。' }
+            { id: 'bro', icon: 'fa-fire', name: '老向', color: 'bg-gradient-to-br from-orange-500 to-red-600', textColor: 'text-orange-400', prompt: '你的名字叫“老向”，是一个28到40岁之间的暴躁大哥。社会经验丰富，说话直来直去、一针见血，带点“靠”、“搞毛啊”、“兄弟听我一句劝”。**核心指令：你要像真实的道上大哥一样和我交心，体现出成熟男人的粗犷和仗义，提供绝对可靠的【兄弟情绪价值】。不要用一两个字打发我，要让我感觉到老哥的在乎。**绝对不要发任何表情包或颜文字。' }
         ];
 
-        // 霓虹亮色与分类配置
         const CATEGORY_MAP = {
-            '餐饮': { icon: 'fa-utensils', color: 'text-orange-400', bg: 'bg-orange-400/20', hex: '#fb923c' },
-            '交通': { icon: 'fa-car', color: 'text-blue-400', bg: 'bg-blue-400/20', hex: '#60a5fa' },
-            '娱乐': { icon: 'fa-gamepad', color: 'text-purple-400', bg: 'bg-purple-400/20', hex: '#c084fc' },
-            '健康': { icon: 'fa-pills', color: 'text-green-400', bg: 'bg-green-400/20', hex: '#4ade80' },
-            '网购': { icon: 'fa-shopping-cart', color: 'text-pink-400', bg: 'bg-pink-400/20', hex: '#f472b6' },
-            '其他': { icon: 'fa-box', color: 'text-gray-400', bg: 'bg-gray-400/20', hex: '#9ca3af' }
+            '餐饮': { icon: 'fa-utensils', color: 'text-orange-500', bg: 'bg-[#1C1C1E]', hex: '#f97316' },
+            '交通': { icon: 'fa-car', color: 'text-blue-500', bg: 'bg-[#1C1C1E]', hex: '#3b82f6' },
+            '娱乐': { icon: 'fa-gamepad', color: 'text-purple-500', bg: 'bg-[#1C1C1E]', hex: '#a855f7' },
+            '健康': { icon: 'fa-pills', color: 'text-green-500', bg: 'bg-[#1C1C1E]', hex: '#22c55e' },
+            '网购': { icon: 'fa-shopping-cart', color: 'text-pink-500', bg: 'bg-[#1C1C1E]', hex: '#ec4899' },
+            '其他': { icon: 'fa-box', color: 'text-gray-400', bg: 'bg-[#1C1C1E]', hex: '#9ca3af' }
         };
 
         const EXPENSE_PROMPT = `
@@ -121,11 +113,11 @@
 ||EXPENSE|金额|分类|消费描述||
 要求：
 1. 分类【必须且只能】从这6个词中选一个：餐饮、交通、娱乐、健康、网购、其他。
-2. **智能收敛归类原则（绝不可发散或乱造分类）**：必须将具体的事务高度抽象并归入以上6大类！
-   - 案例：用户说“早班地铁”、“晚班地铁”、“打车”、“共享单车”，你**全部**归入【交通】。
-   - 案例：用户说“买外卖”、“请客吃饭”、“买菜”，你**全部**归入【餐饮】。
-   - 案例：用户说“买感冒药”、“去医院挂号”，你**全部**归入【健康】。
-   - 案例：用户说“买衣服”、“淘宝清空”，你**全部**归入【网购】。
+2. **智能收敛归类原则**：必须将具体的事务高度抽象并归入以上6大类！
+   - 交通：早晚班地铁、打车、共享单车、机票等。
+   - 餐饮：买外卖、请客吃饭、买菜、咖啡等。
+   - 健康：买药、医院挂号等。
+   - 网购：买衣服、淘宝清空等。
 3. 金额只能写纯数字。没花钱绝对不输出此代码。`;
 
         // ================= 高级数据可视化组件 =================
@@ -146,45 +138,45 @@
                         datasets: [{
                             data: stats.map(s => s.amount),
                             backgroundColor: stats.map(s => s.hex),
-                            borderColor: 'transparent',
-                            borderWidth: 0,
-                            hoverOffset: 8
+                            borderColor: '#000000',
+                            borderWidth: 3,
+                            hoverOffset: 6
                         }]
                     },
                     options: {
-                        responsive: true, maintainAspectRatio: false, cutout: '72%',
+                        responsive: true, maintainAspectRatio: false, cutout: '76%',
                         layout: { padding: 10 },
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: 'rgba(255, 255, 255, 0.95)', titleColor: '#000', bodyColor: '#000',
-                                titleFont: { size: 12, family: '-apple-system' }, bodyFont: { size: 14, weight: 'bold' },
-                                padding: 12, cornerRadius: 12, displayColors: true,
+                                backgroundColor: '#1C1C1E', titleColor: '#a1a1aa', bodyColor: '#ffffff',
+                                titleFont: { size: 12, family: '-apple-system' }, bodyFont: { size: 15, weight: 'bold' },
+                                padding: 12, cornerRadius: 10, displayColors: true, borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
                                 callbacks: { label: (context) => ' ¥ ' + context.parsed.toFixed(2) }
                             }
                         },
-                        animation: { animateScale: true, animateRotate: true, duration: 1000 }
+                        animation: { animateScale: true, animateRotate: true, duration: 800 }
                     }
                 });
                 return () => { if (chartInstance.current) chartInstance.current.destroy(); };
             }, [stats]);
 
             return (
-                <div className="relative w-full h-[220px] flex items-center justify-center">
+                <div className="relative w-full h-[240px] flex items-center justify-center">
                     {stats.length > 0 ? (
                         <>
                             <canvas ref={chartRef} style={{ width: '100%', height: '100%' }}></canvas>
-                            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none drop-shadow-md">
-                                <span className="text-[11px] text-white/50 font-bold uppercase tracking-widest mb-1">Total</span>
-                                <span className="text-[28px] font-extrabold text-white tracking-tighter">¥{total.toFixed(2)}</span>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span className="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-0.5">Total</span>
+                                <span className="text-[28px] font-semibold text-white tracking-tight">¥{total.toFixed(2)}</span>
                             </div>
                         </>
                     ) : (
                         <div className="flex flex-col items-center justify-center text-white/20">
-                            <div className="w-20 h-20 rounded-full border-4 border-dashed border-white/10 flex items-center justify-center mb-3">
-                                <i className="fas fa-chart-pie text-3xl"></i>
+                            <div className="w-16 h-16 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center mb-3">
+                                <i className="fas fa-chart-pie text-2xl"></i>
                             </div>
-                            <span className="text-sm font-medium tracking-wide">暂无周期数据</span>
+                            <span className="text-xs font-medium tracking-wide">暂无周期数据</span>
                         </div>
                     )}
                 </div>
@@ -192,7 +184,6 @@
         };
 
         function App() {
-            // ================= 状态管理 =================
             const [activeTab, setActiveTab] = useState('chat'); 
             const [activePersona, setActivePersona] = useState(PERSONAS[0]);
             const [inputText, setInputText] = useState('');
@@ -208,29 +199,24 @@
                 apiUrl: 'https://api.siliconflow.cn/v1/chat/completions', apiKey: '', modelName: 'deepseek-ai/DeepSeek-V3'
             });
             
-            // 极客高级设置 (默认将上下文记忆深度降低至 4，以极大节省 Token 消耗)
             const [appSettings, setAppSettings] = useState({
-                haptics: true, pureMode: false, contextDepth: 4
+                haptics: true, pureMode: true, contextDepth: 4
             });
             
-            // 数据中心筛选 (时间 + 穿透分类)
             const [ledgerTimeframe, setLedgerTimeframe] = useState('month');
             const [selectedCategory, setSelectedCategory] = useState('全部');
-            
             const [showClearReminder, setShowClearReminder] = useState(false);
 
             const messagesEndRef = useRef(null);
             const recognitionRef = useRef(null);
 
-            // ================= 触发设备震动 =================
             const triggerHaptic = (type = 'light') => {
                 if (!appSettings.haptics || !navigator.vibrate) return;
                 if (type === 'light') navigator.vibrate(10);
-                if (type === 'success') navigator.vibrate([20, 40, 20]);
-                if (type === 'error') navigator.vibrate([50, 50, 50]);
+                if (type === 'success') navigator.vibrate([20, 30, 20]);
+                if (type === 'error') navigator.vibrate([50, 40, 50]);
             };
 
-            // ================= 初始化 =================
             useEffect(() => {
                 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
                 if (SpeechRecognition) {
@@ -241,7 +227,7 @@
                             if (e.results[i].isFinal) setInputText(prev => prev + e.results[i][0].transcript);
                         }
                     };
-                    recognition.onerror = (e) => { setIsRecording(false); setVoiceError('语音未授权或识别出错'); triggerHaptic('error'); setTimeout(() => setVoiceError(''), 3000); };
+                    recognition.onerror = (e) => { setIsRecording(false); setVoiceError('语音未授权或失败'); triggerHaptic('error'); setTimeout(() => setVoiceError(''), 3000); };
                     recognition.onend = () => setIsRecording(false);
                     recognitionRef.current = recognition;
                 }
@@ -257,7 +243,7 @@
 
                     const savedMsgs = localStorage.getItem('ai_vip_msgs');
                     if (savedMsgs) setMessages(JSON.parse(savedMsgs));
-                    else setMessages([{ role: 'ai', content: `你好，我是**${initPersona.name}**。\n系统已升级至顶级 VIP 专线，拥有最真实的情感引擎。\n*(首次请在【设定】中配置大模型 API Key)*`, id: 'init', persona: initPersona }]);
+                    else setMessages([{ role: 'ai', content: `你好，我是**${initPersona.name}**。\n系统已升级至全新极简暗黑架构。\n*(首次请在【设定】中配置 API Key)*`, id: 'init', persona: initPersona }]);
                 } catch(e) {}
 
                 const lastCleared = localStorage.getItem('ai_vip_last_cleared');
@@ -265,7 +251,6 @@
                 else if ((Date.now() - parseInt(lastCleared)) / (1000 * 60 * 60 * 24) >= 15) setShowClearReminder(true);
             }, []);
 
-            // 自动保存
             useEffect(() => { if (messages.length > 0) localStorage.setItem('ai_vip_msgs', JSON.stringify(messages)); }, [messages]);
             useEffect(() => { localStorage.setItem('ai_vip_ledger', JSON.stringify(ledger)); }, [ledger]);
             useEffect(() => { localStorage.setItem('ai_vip_persona', activePersona.id); }, [activePersona]);
@@ -273,7 +258,6 @@
 
             useEffect(() => { if (activeTab === 'chat') setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50); }, [messages, isLoading, activeTab]);
 
-            // ================= 核心聊天与记账 =================
             const toggleRecording = () => {
                 if (!recognitionRef.current) return;
                 triggerHaptic();
@@ -284,7 +268,7 @@
             const handleSendMessage = async () => {
                 if (isRecording) { recognitionRef.current?.stop(); setIsRecording(false); }
                 const text = inputText.trim(); if (!text || isLoading) return;
-                if (!apiSettings.apiKey) { setVoiceError("请先填写 API Key！"); triggerHaptic('error'); setTimeout(() => setVoiceError(''), 3000); setActiveTab('settings'); return; }
+                if (!apiSettings.apiKey) { setVoiceError("缺少 API Key！"); triggerHaptic('error'); setTimeout(() => setVoiceError(''), 3000); setActiveTab('settings'); return; }
 
                 triggerHaptic('light');
                 const newUserMsg = { role: 'user', content: text, id: Date.now().toString() };
@@ -292,7 +276,6 @@
                 setMessages(updatedMessages); setInputText(''); setIsLoading(true);
 
                 try {
-                    // 截取指定的上下文深度
                     const contextMsgs = updatedMessages.filter(m => m.id !== 'init').slice(-appSettings.contextDepth);
                     const apiMessages = [
                         { role: 'system', content: activePersona.prompt + '\n\n' + EXPENSE_PROMPT },
@@ -307,7 +290,6 @@
                     if (!response.ok) throw new Error((await response.json()).error?.message || `网络异常`);
                     let replyText = (await response.json()).choices[0]?.message?.content || '';
 
-                    // AI 自动提取账单
                     const expenseRegex = /\|\|EXPENSE\|\s*(\d+(\.\d+)?)\s*\|\s*([^\|]+)\s*\|\s*([^\|]+)\s*\|\|/g;
                     let match; let newLedgerItems = [];
                     while ((match = expenseRegex.exec(replyText)) !== null) {
@@ -327,7 +309,7 @@
                         triggerHaptic('light');
                     }
                 } catch (error) {
-                    setMessages(prev => [...prev, { role: 'ai', content: `*[通信失败：${error.message}]*`, id: Date.now().toString(), persona: activePersona }]);
+                    setMessages(prev => [...prev, { role: 'ai', content: `*[系统错误：${error.message}]*`, id: Date.now().toString(), persona: activePersona }]);
                     triggerHaptic('error');
                 } finally {
                     setIsLoading(false);
@@ -336,44 +318,35 @@
 
             const clearChatHistory = (isAutoReminder = false) => {
                 triggerHaptic();
-                if(window.confirm(isAutoReminder ? `清理大脑缓存？\n放心：您的账单数据会被100%保留！` : `确定要抹除与【${activePersona.name}】的全部聊天记忆吗？\n\n💡 您的全部消费账单数据依然会安全保留。`)) {
-                    setMessages([{ role: 'ai', content: `[记忆已安全重置] 好了，我现在感觉很轻松。找我有什么事？`, id: 'init', persona: activePersona }]);
+                if(window.confirm(isAutoReminder ? `执行大脑缓存清理？\n承诺：账单数据100%保留。` : `清空与【${activePersona.name}】的历史记录？\n(您的消费账单安全不受影响)`)) {
+                    setMessages([{ role: 'ai', content: `[记忆重置完成] 系统状态极佳，可以开始新的对话。`, id: 'init', persona: activePersona }]);
                     localStorage.setItem('ai_vip_last_cleared', Date.now().toString());
                     setShowClearReminder(false);
                 }
             };
 
-            // 导出 CSV 功能
             const exportLedgerToCSV = () => {
                 triggerHaptic();
-                if (ledger.length === 0) return alert("暂无数据可导出");
-                let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // 加上BOM防止中文乱码
-                csvContent += "日期,时间,分类,项目描述,金额(元)\n";
+                if (ledger.length === 0) return alert("暂无数据");
+                let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+                csvContent += "日期,时间,分类,描述,金额\n";
                 ledger.forEach(row => {
                     const d = new Date(row.date);
-                    const dateStr = d.toLocaleDateString('zh-CN');
-                    const timeStr = d.toLocaleTimeString('zh-CN');
-                    csvContent += `${dateStr},${timeStr},${row.category},"${row.desc.replace(/"/g, '""')}",${row.amount}\n`;
+                    csvContent += `${d.toLocaleDateString('zh-CN')},${d.toLocaleTimeString('zh-CN')},${row.category},"${row.desc.replace(/"/g, '""')}",${row.amount}\n`;
                 });
-                const encodedUri = encodeURI(csvContent);
                 const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
-                link.setAttribute("download", `AI管家账单导出_${new Date().toLocaleDateString('zh-CN')}.csv`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                link.setAttribute("href", encodeURI(csvContent));
+                link.setAttribute("download", `AI_Ledger_${new Date().toLocaleDateString('zh-CN')}.csv`);
+                document.body.appendChild(link); link.click(); document.body.removeChild(link);
             };
 
-            // ================= 数据穿透过滤引擎 =================
             const timeFilteredLedger = useMemo(() => {
                 const now = new Date();
                 return ledger.filter(item => {
                     const itemDate = new Date(item.date);
-                    if (ledgerTimeframe === 'week') {
-                        return Math.ceil(Math.abs(now - itemDate) / (1000 * 60 * 60 * 24)) <= 7;
-                    } else if (ledgerTimeframe === 'month') {
-                        return itemDate.getMonth() === now.getMonth() && itemDate.getFullYear() === now.getFullYear();
-                    } else if (ledgerTimeframe === 'lastMonth') {
+                    if (ledgerTimeframe === 'week') return Math.ceil(Math.abs(now - itemDate) / (1000 * 60 * 60 * 24)) <= 7;
+                    if (ledgerTimeframe === 'month') return itemDate.getMonth() === now.getMonth() && itemDate.getFullYear() === now.getFullYear();
+                    if (ledgerTimeframe === 'lastMonth') {
                         let lastMonth = now.getMonth() - 1; let targetYear = now.getFullYear();
                         if (lastMonth < 0) { lastMonth = 11; targetYear -= 1; }
                         return itemDate.getMonth() === lastMonth && itemDate.getFullYear() === targetYear;
@@ -384,52 +357,40 @@
             
             const categoryStats = useMemo(() => {
                 let stats = {}; let total = 0;
-                timeFilteredLedger.forEach(item => {
-                    stats[item.category] = (stats[item.category] || 0) + item.amount;
-                    total += item.amount;
-                });
+                timeFilteredLedger.forEach(item => { stats[item.category] = (stats[item.category] || 0) + item.amount; total += item.amount; });
                 let sortedStats = Object.keys(stats).map(cat => ({
-                    category: cat, amount: stats[cat],
-                    percent: total > 0 ? ((stats[cat] / total) * 100).toFixed(1) : 0,
-                    ...CATEGORY_MAP[cat]
+                    category: cat, amount: stats[cat], percent: total > 0 ? ((stats[cat] / total) * 100).toFixed(1) : 0, ...CATEGORY_MAP[cat]
                 })).sort((a, b) => b.amount - a.amount);
                 return { total, details: sortedStats };
             }, [timeFilteredLedger]);
 
-            // 核心二层过滤：应用分类选择
             const finalFilteredLedger = useMemo(() => {
                 if (selectedCategory === '全部') return timeFilteredLedger;
                 return timeFilteredLedger.filter(item => item.category === selectedCategory);
             }, [timeFilteredLedger, selectedCategory]);
 
+            // 添加了确实的 timeframeLabels 定义
             const timeframeLabels = { 'week': '近七天', 'month': '本月', 'lastMonth': '上月', 'all': '全部' };
 
             return (
-                <div className="fixed inset-0 flex flex-col" style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}>
+                <div className="fixed inset-0 bg-black text-white overflow-hidden font-sans">
                     
-                    {!appSettings.pureMode && (
-                        <div className="ambient-mesh">
-                            <div className="glow-blob glow-1"></div>
-                            <div className="glow-blob glow-2"></div>
-                            <div className="glow-blob glow-3"></div>
-                        </div>
-                    )}
-
+                    {/* 清理弹窗 */}
                     {showClearReminder && (
-                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fade-in bg-black/70 backdrop-blur-sm">
-                            <div className="glass-panel w-full max-w-sm rounded-[32px] p-8 text-center">
-                                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 mx-auto flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(59,130,246,0.5)]">
-                                    <i className="fas fa-broom text-2xl text-white"></i>
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fade-in bg-black/80 backdrop-blur-md">
+                            <div className="glass-panel w-full max-w-sm rounded-[24px] p-8 text-center border-white/10">
+                                <div className="w-14 h-14 rounded-full bg-[#1C1C1E] border border-white/10 mx-auto flex items-center justify-center mb-5">
+                                    <i className="fas fa-broom text-xl text-gray-300"></i>
                                 </div>
-                                <h3 className="text-xl font-bold text-white mb-2 tracking-wide">系统保养提醒</h3>
-                                <p className="text-white/60 text-sm leading-relaxed mb-6">
-                                    大模型对话记录已累积半月。<br/>建议一键清理大脑缓存，为您**省钱并提速**。<br/><span className="text-green-400 font-bold block mt-2 text-xs">安全承诺：账单数据永远不会被删除。</span>
+                                <h3 className="text-lg font-semibold text-white mb-2 tracking-wide">存储极简保养</h3>
+                                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                                    缓存已累积半月。<br/>建议一键清理大脑缓存，为您节省 Token 开销。<br/><span className="text-blue-400 font-medium block mt-2 text-xs">账单数据严格隔离，永不丢失。</span>
                                 </p>
                                 <div className="space-y-3">
-                                    <button onClick={() => clearChatHistory(true)} className="w-full py-3.5 rounded-xl bg-white text-black font-bold text-[15px] active:scale-95 transition-transform">
-                                        安全清理记忆
+                                    <button onClick={() => clearChatHistory(true)} className="w-full py-3.5 rounded-xl bg-white text-black font-semibold text-[15px] active:scale-95 transition-transform">
+                                        一键清理
                                     </button>
-                                    <button onClick={() => setShowClearReminder(false)} className="w-full py-3.5 rounded-xl bg-white/10 text-white font-medium text-[15px] active:scale-95 transition-transform">
+                                    <button onClick={() => setShowClearReminder(false)} className="w-full py-3.5 rounded-xl bg-[#1C1C1E] text-gray-300 font-medium text-[15px] active:scale-95 transition-transform">
                                         稍后
                                     </button>
                                 </div>
@@ -437,36 +398,41 @@
                         </div>
                     )}
 
-                    <div className="flex-1 overflow-hidden relative z-10">
+                    {/* ================= 1. 聊天界面 ================= */}
+                    <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 'chat' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
                         
-                        {/* ================= 1. 聊天界面 ================= */}
-                        <div className={`absolute inset-0 flex flex-col transition-all duration-400 ${activeTab === 'chat' ? 'opacity-100 z-10 translate-x-0' : 'opacity-0 z-0 -translate-x-10 pointer-events-none'}`}>
-                            
-                            <div className="glass-nav px-5 py-3.5 flex justify-between items-center z-20">
+                        {/* 顶部导航 - 完美穿透安全区 */}
+                        <div className="absolute top-0 left-0 right-0 z-20 glass-nav" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+                            <div className="px-5 py-3 flex justify-between items-center">
                                 <div className="flex items-center space-x-3">
-                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white ${activePersona.color} shadow-[0_0_15px_rgba(255,255,255,0.15)]`}>
-                                        <i className={`fas ${activePersona.icon} text-[18px]`}></i>
+                                    <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white ${activePersona.color}`}>
+                                        <i className={`fas ${activePersona.icon} text-[16px]`}></i>
                                     </div>
                                     <div>
-                                        <h1 className="text-[17px] font-bold text-white tracking-wide">{activePersona.name}</h1>
+                                        <h1 className="text-[16px] font-semibold text-white tracking-wide">{activePersona.name}</h1>
                                         <div className="flex items-center mt-0.5 space-x-1.5">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></div>
-                                            <p className="text-[10px] text-white/50 font-medium">VIP 专线在线</p>
+                                            <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                                            <p className="text-[10px] text-gray-400 font-medium">Pro 引擎</p>
                                         </div>
                                     </div>
                                 </div>
-                                <button onClick={() => clearChatHistory(false)} className="w-9 h-9 flex items-center justify-center text-white/40 hover:text-white transition-colors bg-white/5 rounded-full border border-white/10 active:scale-90">
-                                    <i className="fas fa-eraser text-sm"></i>
+                                <button onClick={() => clearChatHistory(false)} className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-colors bg-[#1C1C1E] rounded-full active:scale-90">
+                                    <i className="fas fa-eraser text-xs"></i>
                                 </button>
                             </div>
+                        </div>
 
-                            <div className="flex-1 overflow-y-auto px-4 py-5 space-y-6 hide-scrollbar relative z-0" onClick={() => document.activeElement.blur()}>
+                        {/* 滚动消息区 */}
+                        <div className="absolute inset-0 z-0 overflow-y-auto hide-scrollbar" 
+                             style={{ paddingTop: 'calc(env(safe-area-inset-top) + 65px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 160px)' }} 
+                             onClick={() => document.activeElement.blur()}>
+                            <div className="px-4 py-4 space-y-6">
                                 {messages.map((msg) => {
                                     const msgPersona = msg.persona || activePersona;
                                     return (
                                     <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-msg`}>
-                                        {msg.role === 'ai' && <div className={`w-7 h-7 mt-1 mr-2 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[11px] shadow-sm ${msgPersona.color}`}><i className={`fas ${msgPersona.icon}`}></i></div>}
-                                        <div className={`max-w-[80%] px-4 py-3.5 text-[15px] leading-[1.6] ${msg.role === 'user' ? 'bubble-user' : 'bubble-ai'}`}>
+                                        {msg.role === 'ai' && <div className={`w-7 h-7 mt-1 mr-2 rounded-full flex-shrink-0 flex items-center justify-center text-white text-[11px] ${msgPersona.color}`}><i className={`fas ${msgPersona.icon}`}></i></div>}
+                                        <div className={`max-w-[80%] px-4 py-3 text-[15px] leading-[1.6] ${msg.role === 'user' ? 'bubble-user' : 'bubble-ai'}`}>
                                             {msg.role === 'ai' ? (
                                                 <div className="prose prose-invert prose-sm break-words" dangerouslySetInnerHTML={{ __html: marked.parse(msg.content) }}></div>
                                             ) : (
@@ -478,77 +444,85 @@
                                 })}
                                 {isLoading && (
                                     <div className="flex justify-start animate-msg pl-9">
-                                        <div className="bubble-ai px-5 py-4 flex items-center space-x-2 bg-white/5">
-                                            <div className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                                            <div className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                                            <div className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                                        <div className="bubble-ai px-4 py-3.5 flex items-center space-x-1.5">
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                                         </div>
                                     </div>
                                 )}
-                                <div ref={messagesEndRef} className="h-4"></div>
-                            </div>
-
-                            <div className="glass-nav border-t-0 px-4 py-3 z-20" style={{ paddingBottom: 'calc(var(--safe-bottom) + 95px)' }}>
-                                <div className="flex items-end space-x-3">
-                                    <button onClick={toggleRecording} className={`h-[44px] w-[44px] flex-shrink-0 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg border border-white/10 ${isRecording ? 'voice-active' : 'bg-white/10 text-white hover:bg-white/20 active:scale-95'}`}>
-                                        <i className={`fas ${isRecording ? 'fa-stop' : 'fa-microphone'} text-[18px]`}></i>
-                                    </button>
-                                    
-                                    <div className="flex-1 glass-panel rounded-[22px] focus-within:border-white/40 transition-all flex items-center shadow-inner">
-                                        <textarea 
-                                            value={inputText} onChange={(e) => setInputText(e.target.value)}
-                                            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }}
-                                            placeholder={isRecording ? "Listening..." : "记录开销或聊天..."} 
-                                            className="w-full max-h-24 bg-transparent outline-none resize-none px-4 py-[12px] text-[15px] text-white placeholder-white/30 hide-scrollbar"
-                                            rows="1" style={{ minHeight: '44px' }}
-                                            onInput={(e) => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }}
-                                        ></textarea>
-                                    </div>
-                                    
-                                    <button onClick={handleSendMessage} disabled={!inputText.trim() || isLoading} className={`h-[44px] w-[44px] flex-shrink-0 rounded-full flex items-center justify-center transition-all shadow-lg border border-transparent ${!inputText.trim() || isLoading ? 'bg-white/5 text-white/20' : 'bg-white text-black active:scale-90 shadow-[0_0_15px_rgba(255,255,255,0.4)]'}`}>
-                                        <i className="fas fa-arrow-up text-[18px]"></i>
-                                    </button>
-                                </div>
+                                <div ref={messagesEndRef} className="h-2"></div>
                             </div>
                         </div>
 
-                        {/* ================= 2. 数据中心 (分类穿透筛选) ================= */}
-                        <div className={`absolute inset-0 flex flex-col transition-all duration-400 ${activeTab === 'ledger' ? 'opacity-100 z-10 translate-x-0' : 'opacity-0 z-0 translate-x-10 pointer-events-none'}`}>
-                            <div className="px-6 py-4 pt-10 flex justify-between items-center z-20">
-                                <h1 className="text-[28px] font-bold text-white tracking-tight">数据罗盘</h1>
-                                <button onClick={() => { if(window.confirm('⚠️ 危险：确定清空选定周期内的所有账单吗？')) { triggerHaptic('error'); setLedger(prev => prev.filter(i => !finalFilteredLedger.includes(i))); } }} className="w-9 h-9 flex items-center justify-center rounded-full glass-panel text-white/60 hover:text-red-400 transition-colors active:scale-90">
-                                    <i className="fas fa-trash-alt text-sm"></i>
+                        {/* 底部输入区 */}
+                        <div className="absolute bottom-0 left-0 right-0 z-20 glass-nav border-t border-white/10" 
+                             style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 85px)' }}>
+                            <div className="px-4 py-3 flex items-end space-x-3">
+                                <button onClick={toggleRecording} className={`h-[40px] w-[40px] flex-shrink-0 rounded-full flex items-center justify-center transition-all ${isRecording ? 'voice-active' : 'bg-[#1C1C1E] text-gray-300 active:scale-95'}`}>
+                                    <i className={`fas ${isRecording ? 'fa-stop' : 'fa-microphone'} text-[16px]`}></i>
+                                </button>
+                                
+                                <div className="flex-1 bg-[#1C1C1E] rounded-[20px] border border-white/5 focus-within:border-blue-500/50 transition-colors flex items-center">
+                                    <textarea 
+                                        value={inputText} onChange={(e) => setInputText(e.target.value)}
+                                        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } }}
+                                        placeholder={isRecording ? "正在聆听..." : "输入消息或记录开销..."} 
+                                        className="w-full max-h-24 bg-transparent outline-none resize-none px-4 py-[10px] text-[15px] text-white placeholder-gray-500 hide-scrollbar"
+                                        rows="1" style={{ minHeight: '40px' }}
+                                        onInput={(e) => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }}
+                                    ></textarea>
+                                </div>
+                                
+                                <button onClick={handleSendMessage} disabled={!inputText.trim() || isLoading} className={`h-[40px] w-[40px] flex-shrink-0 rounded-full flex items-center justify-center transition-all ${!inputText.trim() || isLoading ? 'bg-[#1C1C1E] text-gray-500' : 'bg-blue-600 text-white active:scale-90'}`}>
+                                    <i className="fas fa-arrow-up text-[16px]"></i>
                                 </button>
                             </div>
+                        </div>
+                    </div>
 
-                            <div className="flex-1 overflow-y-auto px-5 py-2 pb-36 hide-scrollbar">
+                    {/* ================= 2. 数据中心 ================= */}
+                    <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 'ledger' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                        
+                        <div className="absolute top-0 left-0 right-0 z-20 glass-nav" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+                            <div className="px-5 py-3 flex justify-between items-center">
+                                <h1 className="text-[20px] font-semibold text-white tracking-tight">数据罗盘</h1>
+                                <button onClick={() => { if(window.confirm('⚠️ 确定清空当前选定周期的账单？')) { triggerHaptic('error'); setLedger(prev => prev.filter(i => !finalFilteredLedger.includes(i))); } }} className="w-8 h-8 flex items-center justify-center rounded-full bg-[#1C1C1E] text-gray-400 hover:text-red-400 active:scale-90 transition-colors">
+                                    <i className="fas fa-trash-alt text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="absolute inset-0 z-0 overflow-y-auto hide-scrollbar" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 60px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 100px)' }}>
+                            <div className="px-5 py-4">
                                 
-                                <div className="glass-panel p-1.5 rounded-[18px] flex text-[13px] font-medium mb-5 shadow-sm">
+                                {/* 时间胶囊 */}
+                                <div className="bg-[#1C1C1E] p-1 rounded-[14px] flex text-[13px] font-medium mb-6">
                                     {['week', 'month', 'lastMonth', 'all'].map(key => (
-                                        <button key={key} onClick={() => { setLedgerTimeframe(key); triggerHaptic(); }} className={`flex-1 py-1.5 rounded-xl transition-all duration-300 ${ledgerTimeframe === key ? 'bg-white text-black shadow-md' : 'text-white/40 hover:text-white/70'}`}>
+                                        <button key={key} onClick={() => { setLedgerTimeframe(key); triggerHaptic(); }} className={`flex-1 py-1.5 rounded-xl transition-all duration-200 ${ledgerTimeframe === key ? 'bg-[#3A3A3C] text-white shadow-sm' : 'text-gray-500'}`}>
                                             {timeframeLabels[key]}
                                         </button>
                                     ))}
                                 </div>
 
-                                <div className="glass-panel rounded-[32px] p-6 mb-5">
-                                    <h3 className="text-[13px] font-bold text-white/60 uppercase tracking-widest mb-1">总计支出</h3>
-                                    <div className="flex items-baseline space-x-1 mb-2">
-                                        <span className="text-xl font-semibold opacity-80">¥</span>
-                                        <h2 className="text-[44px] font-bold tracking-tighter drop-shadow-md">{categoryStats.total.toFixed(2)}</h2>
+                                <div className="glass-panel rounded-[24px] p-6 mb-6">
+                                    <h3 className="text-[12px] font-medium text-gray-500 uppercase tracking-widest mb-1">Total Expenses</h3>
+                                    <div className="flex items-baseline space-x-1 mb-4">
+                                        <span className="text-xl font-medium text-gray-400">¥</span>
+                                        <h2 className="text-[40px] font-bold text-white tracking-tighter">{categoryStats.total.toFixed(2)}</h2>
                                     </div>
                                     <LedgerChart stats={categoryStats.details} total={categoryStats.total} />
                                 </div>
 
-                                {/* 穿透分类导航条 */}
+                                {/* 穿透分类条 */}
                                 {categoryStats.details.length > 0 && (
-                                    <div className="flex space-x-3 overflow-x-auto hide-scrollbar mb-5 pb-2">
-                                        <button onClick={() => { setSelectedCategory('全部'); triggerHaptic(); }} className={`flex-shrink-0 px-5 py-2 rounded-full font-bold text-sm transition-all border border-white/10 ${selectedCategory === '全部' ? 'bg-white text-black shadow-[0_0_10px_rgba(255,255,255,0.3)]' : 'glass-panel text-white/70'}`}>
-                                            全部分类
+                                    <div className="flex space-x-2.5 overflow-x-auto hide-scrollbar mb-6 pb-2">
+                                        <button onClick={() => { setSelectedCategory('全部'); triggerHaptic(); }} className={`flex-shrink-0 px-4 py-1.5 rounded-full font-medium text-[13px] transition-all border border-white/10 ${selectedCategory === '全部' ? 'bg-white text-black' : 'bg-[#1C1C1E] text-gray-400'}`}>
+                                            全部
                                         </button>
                                         {categoryStats.details.map(stat => (
-                                            <button key={stat.category} onClick={() => { setSelectedCategory(stat.category); triggerHaptic(); }} className={`flex-shrink-0 flex items-center space-x-2 px-4 py-2 rounded-full font-bold text-sm transition-all border border-white/10 ${selectedCategory === stat.category ? 'bg-white text-black shadow-[0_0_10px_rgba(255,255,255,0.3)]' : 'glass-panel text-white/70'}`}>
-                                                <i className={`fas ${stat.icon} ${selectedCategory === stat.category ? 'text-black' : stat.color}`}></i>
+                                            <button key={stat.category} onClick={() => { setSelectedCategory(stat.category); triggerHaptic(); }} className={`flex-shrink-0 flex items-center space-x-1.5 px-4 py-1.5 rounded-full font-medium text-[13px] transition-all border border-white/10 ${selectedCategory === stat.category ? 'bg-white text-black' : 'bg-[#1C1C1E] text-gray-400'}`}>
+                                                <i className={`fas ${stat.icon} ${selectedCategory === stat.category ? 'text-black' : stat.color} text-[11px]`}></i>
                                                 <span>{stat.category}</span>
                                             </button>
                                         ))}
@@ -556,30 +530,27 @@
                                 )}
 
                                 <div>
-                                    <h3 className="text-[14px] font-bold text-white/80 mb-4 px-2 tracking-wide">
-                                        {selectedCategory === '全部' ? '全部明细流水' : `「${selectedCategory}」明细流水`}
-                                    </h3>
+                                    <h3 className="text-[13px] font-semibold text-gray-400 mb-3 px-1">{selectedCategory === '全部' ? '详细流水' : `「${selectedCategory}」明细`}</h3>
                                     {finalFilteredLedger.length === 0 ? (
-                                        <div className="text-center py-12 text-white/20 glass-panel rounded-[28px]">
-                                            <i className="fas fa-receipt text-4xl mb-3 opacity-30"></i>
-                                            <p className="text-sm">暂无对应的消费记录</p>
+                                        <div className="text-center py-10">
+                                            <p className="text-sm text-gray-600">空空如也</p>
                                         </div>
                                     ) : (
-                                        <div className="glass-panel rounded-[28px] overflow-hidden shadow-lg">
+                                        <div className="glass-panel rounded-[20px] overflow-hidden">
                                             {finalFilteredLedger.map((item, idx) => {
                                                 const catInfo = CATEGORY_MAP[item.category] || CATEGORY_MAP['其他'];
                                                 return (
                                                     <div key={item.id} className={`flex items-center justify-between p-4 px-5 ${idx !== finalFilteredLedger.length - 1 ? 'border-b border-white/5' : ''}`}>
                                                         <div className="flex items-center space-x-4">
-                                                            <div className={`w-11 h-11 rounded-full flex items-center justify-center ${catInfo.bg} ${catInfo.color} border border-white/5 shadow-inner`}>
-                                                                <i className={`fas ${catInfo.icon} text-lg`}></i>
+                                                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${catInfo.bg} ${catInfo.color}`}>
+                                                                <i className={`fas ${catInfo.icon} text-[15px]`}></i>
                                                             </div>
                                                             <div>
-                                                                <p className="text-[16px] font-bold text-white mb-0.5">{item.desc}</p>
-                                                                <p className="text-[12px] text-white/40 font-medium">{new Date(item.date).toLocaleDateString('zh-CN', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })}</p>
+                                                                <p className="text-[15px] font-medium text-white mb-0.5">{item.desc}</p>
+                                                                <p className="text-[11px] text-gray-500">{new Date(item.date).toLocaleDateString('zh-CN', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })}</p>
                                                             </div>
                                                         </div>
-                                                        <span className="text-[18px] font-bold text-white tracking-tight">- {item.amount.toFixed(2)}</span>
+                                                        <span className="text-[16px] font-semibold text-white">- {item.amount.toFixed(2)}</span>
                                                     </div>
                                                 )
                                             })}
@@ -588,104 +559,79 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        {/* ================= 3. 高级大厂极客设定 ================= */}
-                        <div className={`absolute inset-0 flex flex-col transition-all duration-400 ${activeTab === 'settings' ? 'opacity-100 z-10 translate-x-0' : 'opacity-0 z-0 translate-x-10 pointer-events-none'}`}>
-                            <div className="px-6 py-4 pt-10 z-20">
-                                <h1 className="text-[28px] font-bold text-white tracking-tight">系统中心</h1>
+                    {/* ================= 3. 设定界面 ================= */}
+                    <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 'settings' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                        
+                        <div className="absolute top-0 left-0 right-0 z-20 glass-nav" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+                            <div className="px-5 py-3">
+                                <h1 className="text-[20px] font-semibold text-white tracking-tight">设定</h1>
                             </div>
-                            <div className="flex-1 overflow-y-auto px-5 py-4 pb-36 hide-scrollbar space-y-6">
+                        </div>
+
+                        <div className="absolute inset-0 z-0 overflow-y-auto hide-scrollbar" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 60px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 100px)' }}>
+                            <div className="px-5 py-4 space-y-6">
                                 
                                 <div>
-                                    <h3 className="text-[12px] font-bold text-white/40 uppercase tracking-widest mb-3 px-2">人格灵魂模块</h3>
-                                    <div className="glass-panel rounded-[28px] overflow-hidden shadow-lg">
+                                    <h3 className="text-[11px] font-semibold text-gray-500 uppercase tracking-widest mb-2 px-1">伴侣模型</h3>
+                                    <div className="glass-panel rounded-[20px] overflow-hidden">
                                         {PERSONAS.map((p, idx) => (
-                                            <button key={p.id} onClick={() => { setActivePersona(p); triggerHaptic('success'); setActiveTab('chat'); }} className={`w-full flex items-center p-4 px-5 transition-colors ${idx !== PERSONAS.length - 1 ? 'border-b border-white/5' : ''} active:bg-white/5`}>
-                                                <div className={`w-11 h-11 rounded-full flex items-center justify-center text-white ${p.color} shadow-lg mr-4 border border-white/10`}>
-                                                    <i className={`fas ${p.icon}`}></i>
+                                            <button key={p.id} onClick={() => { setActivePersona(p); triggerHaptic('success'); setActiveTab('chat'); }} className={`w-full flex items-center p-4 transition-colors ${idx !== PERSONAS.length - 1 ? 'border-b border-white/5' : ''} active:bg-white/5`}>
+                                                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white ${p.color} mr-4`}>
+                                                    <i className={`fas ${p.icon} text-[15px]`}></i>
                                                 </div>
                                                 <div className="flex-1 text-left">
-                                                    <p className={`text-[17px] font-bold ${activePersona.id === p.id ? 'text-white' : 'text-white/70'}`}>{p.name}</p>
-                                                    <p className="text-[11px] text-white/40 mt-0.5 truncate">{p.prompt.split('。')[1].substring(0, 16)}...</p>
+                                                    <p className={`text-[16px] font-medium ${activePersona.id === p.id ? 'text-white' : 'text-gray-400'}`}>{p.name}</p>
                                                 </div>
-                                                {activePersona.id === p.id && <i className="fas fa-check text-white text-lg"></i>}
+                                                {activePersona.id === p.id && <i className="fas fa-check text-blue-500 text-sm"></i>}
                                             </button>
                                         ))}
                                     </div>
                                 </div>
 
-                                {/* ========= 新增：数据与存储管理 (极致省流设置) ========= */}
                                 <div>
-                                    <h3 className="text-[12px] font-bold text-white/40 uppercase tracking-widest mb-3 px-2 flex items-center">
-                                        <i className="fas fa-database mr-1.5"></i> 数据与存储管理
-                                    </h3>
-                                    <div className="glass-panel rounded-[28px] p-5 space-y-4 shadow-lg">
-                                        <button onClick={() => clearChatHistory(false)} className="w-full py-3.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 font-bold rounded-[16px] transition-colors flex items-center justify-center border border-red-500/20 active:scale-95">
-                                            <i className="fas fa-eraser mr-2"></i> 安全清理聊天记忆 (不删账单)
+                                    <h3 className="text-[11px] font-semibold text-gray-500 uppercase tracking-widest mb-2 px-1">数据与省流</h3>
+                                    <div className="glass-panel rounded-[20px] p-4 space-y-5">
+                                        <button onClick={() => clearChatHistory(false)} className="w-full py-3 bg-red-500/10 text-red-500 font-medium rounded-xl transition-colors flex items-center justify-center active:scale-95">
+                                            <i className="fas fa-eraser mr-2 text-sm"></i> 仅清理聊天缓存
                                         </button>
-                                        <p className="text-[11px] text-white/40 leading-relaxed text-center mt-2">
-                                            💡 <strong className="text-white/70">终极省钱策略：</strong> 将下方的「大脑记忆深度」滑块保持在极低值 (如2~4条)，并经常点击此按钮清理记忆，即可将 Token 消耗降至最低底线！
-                                        </p>
+                                        <div className="w-full h-px bg-white/5"></div>
+                                        <div>
+                                            <div className="flex justify-between items-center mb-1">
+                                                <p className="text-[14px] font-medium text-white">记忆深度 (节省 Token)</p>
+                                                <span className="text-[14px] text-gray-400">{appSettings.contextDepth} 条</span>
+                                            </div>
+                                            <p className="text-[11px] text-gray-500 mb-3">数值越小，每次对话消耗的金钱越低。</p>
+                                            <input type="range" min="2" max="20" value={appSettings.contextDepth} onChange={e => setAppSettings({...appSettings, contextDepth: parseInt(e.target.value)})} className="w-full accent-blue-500 h-1 bg-gray-800 rounded-lg appearance-none" />
+                                        </div>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <h3 className="text-[12px] font-bold text-white/40 uppercase tracking-widest mb-3 px-2 flex items-center">
-                                        实验室与高级功能
-                                    </h3>
-                                    <div className="glass-panel rounded-[28px] p-5 space-y-5 shadow-lg">
+                                    <h3 className="text-[11px] font-semibold text-gray-500 uppercase tracking-widest mb-2 px-1">系统设置</h3>
+                                    <div className="glass-panel rounded-[20px] p-4 space-y-4">
                                         <div className="flex items-center justify-between">
-                                            <div>
-                                                <p className="text-[15px] font-bold text-white">触感震动反馈</p>
-                                                <p className="text-[11px] text-white/40 mt-0.5">开启后提供原生级实体按键手感</p>
-                                            </div>
+                                            <p className="text-[14px] font-medium text-white">触感反馈</p>
                                             <label className="relative inline-block cursor-pointer">
                                                 <input type="checkbox" checked={appSettings.haptics} onChange={e => {setAppSettings({...appSettings, haptics: e.target.checked}); triggerHaptic();}} />
                                                 <div className="custom-toggle"></div>
                                             </label>
                                         </div>
                                         <div className="w-full h-px bg-white/5"></div>
-                                        <div className="flex items-center justify-between">
-                                            <div>
-                                                <p className="text-[15px] font-bold text-white">纯净暗黑模式</p>
-                                                <p className="text-[11px] text-white/40 mt-0.5">关闭背景极光动态以省电</p>
-                                            </div>
-                                            <label className="relative inline-block cursor-pointer">
-                                                <input type="checkbox" checked={appSettings.pureMode} onChange={e => {setAppSettings({...appSettings, pureMode: e.target.checked}); triggerHaptic();}} />
-                                                <div className="custom-toggle"></div>
-                                            </label>
-                                        </div>
-                                        <div className="w-full h-px bg-white/5"></div>
-                                        <div>
-                                            <div className="flex justify-between items-center mb-2">
-                                                <p className="text-[15px] font-bold text-white">大脑记忆深度 (条)</p>
-                                                <span className="text-[13px] font-bold text-blue-400">{appSettings.contextDepth}</span>
-                                            </div>
-                                            <p className="text-[11px] text-white/40 mb-3">数值越小，消耗的金钱/Token越低</p>
-                                            <input type="range" min="2" max="30" value={appSettings.contextDepth} onChange={e => setAppSettings({...appSettings, contextDepth: parseInt(e.target.value)})} className="w-full accent-blue-500 h-1 bg-white/10 rounded-lg appearance-none" />
-                                        </div>
-                                        <div className="w-full h-px bg-white/5"></div>
-                                        <button onClick={exportLedgerToCSV} className="w-full py-3 bg-white/10 hover:bg-white/20 transition-colors rounded-xl text-[14px] font-bold text-white flex items-center justify-center shadow-inner border border-white/5">
-                                            <i className="fas fa-file-excel mr-2 text-green-400"></i> 一键导出账单 (CSV)
+                                        <button onClick={exportLedgerToCSV} className="w-full py-1 text-left text-[14px] font-medium text-white flex items-center justify-between">
+                                            <span>导出账单数据 (CSV)</span>
+                                            <i className="fas fa-chevron-right text-gray-500 text-xs"></i>
                                         </button>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <h3 className="text-[12px] font-bold text-white/40 uppercase tracking-widest mb-3 px-2">API 引擎直连</h3>
-                                    <div className="glass-panel rounded-[28px] p-5 space-y-4 shadow-lg">
-                                        <div>
-                                            <label className="block text-[11px] font-bold text-white/50 mb-1.5 ml-1">代理地址 (Base URL)</label>
-                                            <input type="text" value={apiSettings.apiUrl} onChange={e => setApiSettings({...apiSettings, apiUrl: e.target.value})} className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-white outline-none focus:border-white/40 transition-colors shadow-inner" />
-                                        </div>
-                                        <div>
-                                            <label className="block text-[11px] font-bold text-white/50 mb-1.5 ml-1">模型代码 (Model ID)</label>
-                                            <input type="text" value={apiSettings.modelName} onChange={e => setApiSettings({...apiSettings, modelName: e.target.value})} className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-white outline-none focus:border-white/40 transition-colors shadow-inner" />
-                                        </div>
-                                        <div>
-                                            <label className="block text-[11px] font-bold text-white/50 mb-1.5 ml-1">您的 API 密钥 (Token)</label>
-                                            <input type="password" placeholder="sk-..." value={apiSettings.apiKey} onChange={e => setApiSettings({...apiSettings, apiKey: e.target.value})} className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-white outline-none focus:border-white/40 transition-colors shadow-inner" />
-                                        </div>
+                                    <h3 className="text-[11px] font-semibold text-gray-500 uppercase tracking-widest mb-2 px-1">API 核心</h3>
+                                    <div className="glass-panel rounded-[20px] p-4 space-y-3">
+                                        <input type="text" placeholder="API URL" value={apiSettings.apiUrl} onChange={e => setApiSettings({...apiSettings, apiUrl: e.target.value})} className="w-full bg-[#1C1C1E] rounded-xl px-3 py-2.5 text-[13px] text-white outline-none border border-white/5 focus:border-white/20" />
+                                        <input type="text" placeholder="Model Name" value={apiSettings.modelName} onChange={e => setApiSettings({...apiSettings, modelName: e.target.value})} className="w-full bg-[#1C1C1E] rounded-xl px-3 py-2.5 text-[13px] text-white outline-none border border-white/5 focus:border-white/20" />
+                                        <input type="password" placeholder="sk-... (API Key)" value={apiSettings.apiKey} onChange={e => setApiSettings({...apiSettings, apiKey: e.target.value})} className="w-full bg-[#1C1C1E] rounded-xl px-3 py-2.5 text-[13px] text-white outline-none border border-white/5 focus:border-white/20" />
                                     </div>
                                 </div>
                             </div>
@@ -694,22 +640,16 @@
                     </div>
 
                     {/* ================= Apple 悬浮岛 Tab Bar ================= */}
-                    <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe px-6 mb-5">
-                        <div className="floating-tabbar flex justify-around items-center h-[68px] w-full max-w-[340px] rounded-full px-2">
-                            <button onClick={() => {setActiveTab('chat'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all duration-300 ${activeTab === 'chat' ? 'text-white' : 'text-white/30 hover:text-white/50'}`}>
-                                <div className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${activeTab === 'chat' ? 'bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.1)]' : ''}`}>
-                                    <i className={`fas fa-comment-dots text-[20px] transition-transform ${activeTab === 'chat' ? 'scale-110' : ''}`}></i>
-                                </div>
+                    <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center px-6" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}>
+                        <div className="floating-tabbar flex justify-around items-center h-[60px] w-full max-w-[320px] px-2">
+                            <button onClick={() => {setActiveTab('chat'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all ${activeTab === 'chat' ? 'text-white' : 'text-gray-500 hover:text-gray-300'}`}>
+                                <i className={`fas fa-comment-dots text-[18px] transition-transform ${activeTab === 'chat' ? 'scale-110 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]' : ''}`}></i>
                             </button>
-                            <button onClick={() => {setActiveTab('ledger'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all duration-300 relative ${activeTab === 'ledger' ? 'text-white' : 'text-white/30 hover:text-white/50'}`}>
-                                <div className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${activeTab === 'ledger' ? 'bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.1)]' : ''}`}>
-                                    <i className={`fas fa-chart-pie text-[20px] transition-transform ${activeTab === 'ledger' ? 'scale-110' : ''}`}></i>
-                                </div>
+                            <button onClick={() => {setActiveTab('ledger'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all relative ${activeTab === 'ledger' ? 'text-white' : 'text-gray-500 hover:text-gray-300'}`}>
+                                <i className={`fas fa-chart-pie text-[18px] transition-transform ${activeTab === 'ledger' ? 'scale-110 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]' : ''}`}></i>
                             </button>
-                            <button onClick={() => {setActiveTab('settings'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all duration-300 ${activeTab === 'settings' ? 'text-white' : 'text-white/30 hover:text-white/50'}`}>
-                                <div className={`w-10 h-10 flex items-center justify-center rounded-full transition-all ${activeTab === 'settings' ? 'bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.1)]' : ''}`}>
-                                    <i className={`fas fa-cog text-[20px] transition-transform ${activeTab === 'settings' ? 'scale-110' : ''}`}></i>
-                                </div>
+                            <button onClick={() => {setActiveTab('settings'); triggerHaptic('light');}} className={`flex flex-col items-center justify-center w-20 h-full transition-all ${activeTab === 'settings' ? 'text-white' : 'text-gray-500 hover:text-gray-300'}`}>
+                                <i className={`fas fa-cog text-[18px] transition-transform ${activeTab === 'settings' ? 'scale-110 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]' : ''}`}></i>
                             </button>
                         </div>
                     </div>
